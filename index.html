@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3176 · List-to-Table Converter</title>
+<meta name="description" content="Paste lines and get a Markdown or CSV table.">
+<style>:root{--bg:#1c1c14;--a1:#f59e0b;--a2:#a3e635;--ink:#fafaf9;--paper:#2e2e22}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="dashboard">
+<header>
+<div class="icon" aria-hidden="true">📋 🗂️</div>
+<p class="kicker">ARA 3176 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3176"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3176", "num": 3176, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "List-to-Table Converter", "pt": "Conversor de Listas em Tabelas", "es": "Conversor de Listas en Tablas"}, "tagline": {"en": "Paste lines and get a Markdown or CSV table.", "pt": "Cole linhas e receba uma tabela Markdown ou CSV.", "es": "Pega líneas y obtén una tabla Markdown o CSV."}, "group": {"en": "Documents", "pt": "Documentos", "es": "Documentos"}, "tips": {"en": ["Templates save retyping the same fields.", "Number and index early; searching later is painful.", "Compare versions before overwriting anything."], "pt": ["Modelos evitam redigitar os mesmos campos.", "Numere e indexe cedo; procurar depois é doloroso.", "Compare versões antes de sobrescrever qualquer coisa."], "es": ["Las plantillas evitan reescribir los mismos campos.", "Numera e indexa pronto; buscar después es doloroso.", "Compara versiones antes de sobrescribir nada."]}, "toolTitle": {"en": "List to table converter", "pt": "Conversor de listas em tabelas", "es": "Conversor de listas en tablas"}, "toolDesc": {"en": "Turn pasted lines into a Markdown table and CSV you can copy or download.", "pt": "Transforma linhas coladas em tabela Markdown e CSV para copiar ou baixar.", "es": "Convierte líneas pegadas en tabla Markdown y CSV para copiar o descargar."}, "toolJs": "\nconst STR={en:{input:\"Paste lines (comma, semicolon, tab or ' - ' separated)\",header:\"First line is header\",sep:\"Separator\",auto:\"Auto-detect\",comma:\"Comma\",semi:\"Semicolon\",tab:\"Tab\",dash:\"Dash ( - )\",preview:\"Preview\",md:\"Markdown\",csv:\"CSV\",copyMd:\"Copy Markdown\",copyCsv:\"Copy CSV\",dlCsv:\"Download CSV\",copied:\"Copied!\",clear:\"Clear\"},pt:{input:\"Cole linhas (separadas por vírgula, ponto-e-vírgula, tab ou ' - ')\",header:\"Primeira linha é cabeçalho\",sep:\"Separador\",auto:\"Detectar automaticamente\",comma:\"Vírgula\",semi:\"Ponto-e-vírgula\",tab:\"Tab\",dash:\"Traço ( - )\",preview:\"Pré-visualização\",md:\"Markdown\",csv:\"CSV\",copyMd:\"Copiar Markdown\",copyCsv:\"Copiar CSV\",dlCsv:\"Baixar CSV\",copied:\"Copiado!\",clear:\"Limpar\"},es:{input:\"Pega líneas (separadas por coma, punto y coma, tab o ' - ')\",header:\"Primera línea es encabezado\",sep:\"Separador\",auto:\"Detectar automáticamente\",comma:\"Coma\",semi:\"Punto y coma\",tab:\"Tabulador\",dash:\"Guion ( - )\",preview:\"Vista previa\",md:\"Markdown\",csv:\"CSV\",copyMd:\"Copiar Markdown\",copyCsv:\"Copiar CSV\",dlCsv:\"Descargar CSV\",copied:\"¡Copiado!\",clear:\"Borrar\"}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nlet st;try{st=JSON.parse(localStorage.getItem(NS+\"data\")||\"null\")}catch(e){st=null}\nif(!st||typeof st.input!==\"string\")st={input:\"Name, City\\nAna, Lisbon\\nBruno, Porto\",header:true,sep:\"auto\"};\nfunction save(){try{localStorage.setItem(NS+\"data\",JSON.stringify(st))}catch(e){}}\nfunction detect(){if(st.sep===\"comma\")return \",\";if(st.sep===\"semi\")return \";\";if(st.sep===\"tab\")return \"\\t\";if(st.sep===\"dash\")return \" - \";const first=(st.input.split(/\\r?\\n/)[0]||\"\");const cand=[\",\",\";\",\"\\t\",\" - \"];let best=\",\";let n=-1;cand.forEach(c=>{const k=first.split(c).length-1;if(k>n){n=k;best=c}});return best}\nfunction rows(){const sep=detect();return st.input.split(/\\r?\\n/).filter(l=>l.trim()!==\"\").map(l=>l.split(sep).map(c=>c.trim()))}\nfunction outputs(){const r=rows();if(!r.length)return{md:\"\",csv:\"\",r:r};const cols=Math.max.apply(null,r.map(x=>x.length));const norm=r.map(x=>{const y=x.slice();while(y.length<cols)y.push(\"\");return y});\n const head=st.header?norm[0]:norm[0].map((_,i)=>\"Col \"+(i+1));const body=st.header?norm.slice(1):norm;\n const md=\"| \"+head.join(\" | \")+\" |\\n| \"+head.map(()=> \"---\").join(\" | \")+\" |\"+(body.length?\"\\n\"+body.map(x=>\"| \"+x.map(c=>c.replace(/\\|/g,\"\\\\|\")).join(\" | \")+\" |\").join(\"\\n\"):\"\");\n const q=c=>/[\",\\n]/.test(c)?'\"'+c.replace(/\"/g,'\"\"')+'\"':c;\n const csv=(st.header?norm:body).map(x=>x.map(q).join(\",\")).join(\"\\n\");\n return{md:md,csv:csv,r:norm,head:head,body:body}}\nfunction render(){const o=outputs();\n let h='<label>'+esc(s.input)+'<textarea id=\"inp\" rows=\"7\" class=\"mono\">'+esc(st.input)+'<\/textarea><\/label>';\n h+='<div class=\"row\"><label>'+esc(s.sep)+'<select id=\"sep\">'+[[\"auto\",s.auto],[\"comma\",s.comma],[\"semi\",s.semi],[\"tab\",s.tab],[\"dash\",s.dash]].map(x=>'<option value=\"'+x[0]+'\"'+(st.sep===x[0]?\" selected\":\"\")+'>'+esc(x[1])+'<\/option>').join(\"\")+'<\/select><\/label><label><input type=\"checkbox\" id=\"hdr\"'+(st.header?\" checked\":\"\")+'> '+esc(s.header)+'<\/label><button type=\"button\" class=\"ghost\" id=\"clr\">'+esc(s.clear)+'<\/button><\/div>';\n h+='<h3>'+esc(s.preview)+'<\/h3>';\n if(o.r.length){h+='<table><thead><tr>'+o.head.map(c=>'<th>'+esc(c)+'<\/th>').join(\"\")+'<\/tr><\/thead><tbody>'+o.body.map(row=>'<tr>'+row.map(c=>'<td>'+esc(c)+'<\/td>').join(\"\")+'<\/tr>').join(\"\")+'<\/tbody><\/table>'}\n h+='<label>'+esc(s.md)+'<textarea id=\"md\" rows=\"5\" readonly class=\"mono\">'+esc(o.md)+'<\/textarea><\/label><label>'+esc(s.csv)+'<textarea id=\"csv\" rows=\"5\" readonly class=\"mono\">'+esc(o.csv)+'<\/textarea><\/label>';\n h+='<div class=\"row\"><button type=\"button\" id=\"cmd\">'+esc(s.copyMd)+'<\/button><button type=\"button\" id=\"ccsv\">'+esc(s.copyCsv)+'<\/button><button type=\"button\" id=\"dl\">'+esc(s.dlCsv)+'<\/button><span id=\"msg\" class=\"ok\"><\/span><\/div>';\n el.innerHTML=h;\n const sync=()=>{st.input=el.querySelector(\"#inp\").value;st.sep=el.querySelector(\"#sep\").value;st.header=el.querySelector(\"#hdr\").checked;save();render()};\n el.querySelector(\"#inp\").onchange=sync;el.querySelector(\"#sep\").onchange=sync;el.querySelector(\"#hdr\").onchange=sync;\n el.querySelector(\"#clr\").onclick=()=>{st.input=\"\";save();render()};\n const copy=id=>{const t=el.querySelector(id);t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);else document.execCommand(\"copy\");el.querySelector(\"#msg\").textContent=s.copied};\n el.querySelector(\"#cmd\").onclick=()=>copy(\"#md\");el.querySelector(\"#ccsv\").onclick=()=>copy(\"#csv\");\n el.querySelector(\"#dl\").onclick=()=>{const blob=new Blob([outputs().csv],{type:\"text/csv\"});const a=document.createElement(\"a\");a.href=URL.createObjectURL(blob);a.download=\"table.csv\";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};\n}\nrender();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
